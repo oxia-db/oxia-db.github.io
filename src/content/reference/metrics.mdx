@@ -225,7 +225,7 @@ On Kubernetes the Helm chart ships a `ServiceMonitor` for the Prometheus operato
 
 Metric registrations are spread across the relevant subsystems in the Oxia source:
 
-- [`oxia/internal/metrics/`](https://github.com/oxia-db/oxia/tree/main/oxia/internal/metrics) — client SDK metrics.
+- [`oxia-client-go/internal/metrics/`](https://github.com/oxia-db/oxia-client-go/tree/main/internal/metrics) — client SDK metrics.
 - [`oxiad/coordinator/controller/`](https://github.com/oxia-db/oxia/tree/main/oxiad/coordinator/controller) — coordinator election, health, and metadata metrics.
 - [`oxiad/dataserver/`](https://github.com/oxia-db/oxia/tree/main/oxiad/dataserver) — every `oxia_server_*` metric (DB, WAL, KV, sessions, snapshots).
 - [`common/metric/`](https://github.com/oxia-db/oxia/tree/main/common/metric) — the metric helpers and labelling conventions.
