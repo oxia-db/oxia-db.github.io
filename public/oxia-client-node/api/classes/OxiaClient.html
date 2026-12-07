@@ -1,5 +1,5 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>OxiaClient | @oxia-db/client - v0.1.0</title><meta name="description" content="Documentation for @oxia-db/client"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@oxia-db/client - v0.1.0</a>
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>OxiaClient | @oxia-db/client - v0.2.0</title><meta name="description" content="Documentation for @oxia-db/client"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@oxia-db/client - v0.2.0</a>
 <div id="tsd-toolbar-links"><a href="https://github.com/oxia-db/oxia-client-node">GitHub</a><a href="https://oxia-db.github.io">Oxia</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
 <div id="tsd-search-status" aria-live="polite" aria-atomic="true">
@@ -13,8 +13,9 @@
 <section class="tsd-panel tsd-comment">
 <div class="tsd-comment tsd-typography"><p>Asynchronous client for the Oxia service.</p>
 <p>Build one with <a href="#connect" class="tsd-kind-method">OxiaClient.connect</a>. Call <a href="#close" class="tsd-kind-method">OxiaClient.close</a>
-when done to release the gRPC channels, stop the background
-shard-assignment watcher, and cleanly tear down any open sessions.</p>
+when done to release the connections, stop the client's background
+thread, and cleanly tear down any open sessions. Until then, the open
+client keeps the Node.js process alive.</p>
 <p>The client is safe to use from multiple async contexts — every
 method is non-blocking and internally dispatches to the appropriate
 shard leader.</p>
@@ -26,7 +27,7 @@ shard leader.</p>
 
 </div></div></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L220">client.ts:220</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L215">client.ts:215</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -73,9 +74,17 @@ requests go directly to each shard's leader.</p>
 <div class="tsd-tag-throws">
 <h4 class="tsd-anchor-link" id="throws">Throws<a href="#throws" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the initial shard-assignment fetch does not complete
 within <code>initTimeoutMs</code>.</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-1">Throws<a href="#throws-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>RangeError if <code>sessionTimeoutMs</code> or <code>heartbeatIntervalMs</code> is
+out of range.</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-2">Throws<a href="#throws-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="InvalidOptionsError.html" class="tsd-kind-class">InvalidOptionsError</a> if the credentials of
+<code>authentication</code> are not a single bearer token.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L247">client.ts:247</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L245">client.ts:245</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="put"><span>put</span><a href="#put" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -102,19 +111,19 @@ is used this is the prefix; the returned
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-1">Throws<a href="#throws-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="UnexpectedVersionIdError.html" class="tsd-kind-class">UnexpectedVersionIdError</a> if <code>expectedVersionId</code>
+<h4 class="tsd-anchor-link" id="throws-3">Throws<a href="#throws-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="UnexpectedVersionIdError.html" class="tsd-kind-class">UnexpectedVersionIdError</a> if <code>expectedVersionId</code>
 mismatches the server's current version.</p>
 </div>
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-2">Throws<a href="#throws-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="SessionNotFoundError.html" class="tsd-kind-class">SessionNotFoundError</a> for an ephemeral put when the
+<h4 class="tsd-anchor-link" id="throws-4">Throws<a href="#throws-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="SessionNotFoundError.html" class="tsd-kind-class">SessionNotFoundError</a> for an ephemeral put when the
 client's session on the target shard no longer exists server-side.</p>
 </div>
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-3">Throws<a href="#throws-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="InvalidOptionsError.html" class="tsd-kind-class">InvalidOptionsError</a> for incompatible option
+<h4 class="tsd-anchor-link" id="throws-5">Throws<a href="#throws-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="InvalidOptionsError.html" class="tsd-kind-class">InvalidOptionsError</a> for incompatible option
 combinations (e.g. <code>sequenceKeysDeltas</code> without <code>partitionKey</code>).</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L289">client.ts:289</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L289">client.ts:289</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="delete"><span>delete</span><a href="#delete" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -138,11 +147,11 @@ partition).</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-4">Throws<a href="#throws-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="UnexpectedVersionIdError.html" class="tsd-kind-class">UnexpectedVersionIdError</a> if <code>expectedVersionId</code>
+<h4 class="tsd-anchor-link" id="throws-6">Throws<a href="#throws-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="UnexpectedVersionIdError.html" class="tsd-kind-class">UnexpectedVersionIdError</a> if <code>expectedVersionId</code>
 mismatches the server's current version.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L355">client.ts:355</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L319">client.ts:319</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deleterange"><span>delete<wbr/>Range</span><a href="#deleterange" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -152,8 +161,8 @@ mismatches the server's current version.</p>
 <div class="tsd-comment tsd-typography"><p>Delete every record whose key falls in <code>[minKeyInclusive, maxKeyExclusive)</code>.</p>
 <p>Without a <code>partitionKey</code> the operation is fanned out to every shard;
 with one it targets a single shard.</p>
-<p>Bounds are interpreted in Oxia's hierarchical key order —
-see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting">https://oxia-db.github.io/docs/features/oxia-key-sorting</a></p>
+<p>Bounds are interpreted in the key order of the namespace — see
+<a href="https://oxia-db.github.io/docs/features/oxia-key-sorting">https://oxia-db.github.io/docs/features/oxia-key-sorting</a></p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -169,7 +178,7 @@ see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting">https://o
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L396">client.ts:396</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L337">client.ts:337</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="get"><span>get</span><a href="#get" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -180,7 +189,7 @@ see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting">https://o
 <p>With the default <code>EQUAL</code> comparison this is an exact-match lookup
 on a single shard. With any other <a href="../variables/ComparisonType.html" class="tsd-kind-variable">ComparisonType</a> — or with
 <code>useIndex</code> — the client fans out to every shard and picks the best
-match in hierarchical key order.</p>
+match in the key order of the namespace.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -196,10 +205,10 @@ treated as a secondary key for that index.</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-5">Throws<a href="#throws-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="KeyNotFoundError.html" class="tsd-kind-class">KeyNotFoundError</a> if no record matches.</p>
+<h4 class="tsd-anchor-link" id="throws-7">Throws<a href="#throws-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="KeyNotFoundError.html" class="tsd-kind-class">KeyNotFoundError</a> if no record matches.</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L444">client.ts:444</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L360">client.ts:360</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="list"><span>list</span><a href="#list" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -208,8 +217,8 @@ treated as a secondary key for that index.</p>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>List every key in <code>[minKeyInclusive, maxKeyExclusive)</code>.</p>
 <p>Without a <code>partitionKey</code>, each shard is queried in parallel and the
-results are merged. Keys are returned in Oxia's hierarchical sort
-order — see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting">https://oxia-db.github.io/docs/features/oxia-key-sorting</a></p>
+results are merged. Keys are returned in the key order of the
+namespace — see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting">https://oxia-db.github.io/docs/features/oxia-key-sorting</a></p>
 <p>Use <a href="#rangescan" class="tsd-kind-method">OxiaClient.rangeScan</a> if you also need the values.</p>
 </div>
 <div class="tsd-parameters">
@@ -227,7 +236,7 @@ order — see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting"
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><p>Sorted keys in the range, or <code>[]</code> if none match.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L509">client.ts:509</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L379">client.ts:379</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="rangescan"><span>range<wbr/>Scan</span><a href="#rangescan" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -236,9 +245,9 @@ order — see <a href="https://oxia-db.github.io/docs/features/oxia-key-sorting"
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Stream records in <code>[minKeyInclusive, maxKeyExclusive)</code> as an
 <code>AsyncIterable&lt;GetResult&gt;</code>.</p>
-<p>Without a <code>partitionKey</code>, one streaming RPC is opened per shard and
-the results are merged in hierarchical key order. Break out of the
-<code>for await (...)</code> loop to cancel the remaining server streams.</p>
+<p>Without a <code>partitionKey</code>, every shard is scanned and the results are
+merged in the key order of the namespace. The scan starts when the
+iteration does; break out of the <code>for await (...)</code> loop to cancel it.</p>
 <p>Use <a href="#list" class="tsd-kind-method">OxiaClient.list</a> if you only need the keys (cheaper).</p>
 </div>
 <div class="tsd-parameters">
@@ -255,7 +264,7 @@ the results are merged in hierarchical key order. Break out of the
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">AsyncIterable</span><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/GetResult.html" class="tsd-signature-type tsd-kind-interface">GetResult</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L545">client.ts:545</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L402">client.ts:402</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getnotifications"><span>get<wbr/>Notifications</span><a href="#getnotifications" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -266,10 +275,13 @@ the results are merged in hierarchical key order. Break out of the
 AsyncIterable that yields one <a href="../interfaces/Notification.html" class="tsd-kind-interface">Notification</a> per change; the
 returned object's <code>close()</code> method stops the subscription and ends
 the iterator. Multiple subscriptions can run concurrently.</p>
+<p>The subscription is opened in the background. The operations issued
+after this call wait until it is in place — at most <code>requestTimeoutMs</code>
+— so the changes they make are notified.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <a href="../interfaces/CloseableAsyncIterable.html" class="tsd-signature-type tsd-kind-interface">CloseableAsyncIterable</a><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/Notification.html" class="tsd-signature-type tsd-kind-interface">Notification</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L569">client.ts:569</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L432">client.ts:432</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsequenceupdates"><span>get<wbr/>Sequence<wbr/>Updates</span><a href="#getsequenceupdates" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -291,21 +303,22 @@ method ends the subscription.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="../interfaces/CloseableAsyncIterable.html" class="tsd-signature-type tsd-kind-interface">CloseableAsyncIterable</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L582">client.ts:582</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L445">client.ts:445</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="close"><span>close</span><a href="#close" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="close-1"><span class="tsd-kind-call-signature">close</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#close-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Release all resources held by the client: close any open sessions
-(triggering server-side removal of this client's ephemerals), stop
-the shard-assignment watcher, and close every gRPC channel.</p>
+<div class="tsd-comment tsd-typography"><p>Release all resources held by the client: flush pending writes,
+close any open sessions (triggering server-side removal of this
+client's ephemerals), end its subscriptions, and close every
+connection.</p>
 <p>Idempotent. Any subsequent client call throws <a href="OxiaError.html" class="tsd-kind-class">OxiaError</a>.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L601">client.ts:601</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L467">client.ts:467</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -324,7 +337,7 @@ the shard-assignment watcher, and close every gRPC channel.</p>
 <div><a href="#connect"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>connect</span></a><a href="#put"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>put</span></a><a href="#delete"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>delete</span></a><a href="#deleterange"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>delete<wbr/>Range</span></a><a href="#get"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get</span></a><a href="#list"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>list</span></a><a href="#rangescan"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>range<wbr/>Scan</span></a><a href="#getnotifications"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Notifications</span></a><a href="#getsequenceupdates"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sequence<wbr/>Updates</span></a><a href="#close"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/oxia-db/oxia-client-node" class="tsd-nav-link">GitHub</a><a href="https://oxia-db.github.io" class="tsd-nav-link">Oxia</a></nav>
-<nav class="tsd-navigation"><a href="../modules.html">@oxia-db/client - v0.1.0</a>
+<nav class="tsd-navigation"><a href="../modules.html">@oxia-db/client - v0.2.0</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
 <li>Loading...</li></ul></nav></div></div></div><footer>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>

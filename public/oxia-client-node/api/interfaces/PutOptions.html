@@ -1,5 +1,5 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>PutOptions | @oxia-db/client - v0.1.0</title><meta name="description" content="Documentation for @oxia-db/client"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@oxia-db/client - v0.1.0</a>
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>PutOptions | @oxia-db/client - v0.2.0</title><meta name="description" content="Documentation for @oxia-db/client"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@oxia-db/client - v0.2.0</a>
 <div id="tsd-toolbar-links"><a href="https://github.com/oxia-db/oxia-client-node">GitHub</a><a href="https://oxia-db.github.io">Oxia</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
 <div id="tsd-search-status" aria-live="polite" aria-atomic="true">
@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">PutOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#partitionkey">partitionKey</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#expectedversionid">expectedVersionId</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#ephemeral">ephemeral</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#secondaryindexes">secondaryIndexes</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sequencekeysdeltas">sequenceKeysDeltas</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L82">client.ts:82</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L76">client.ts:76</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -39,7 +39,7 @@
 co-located on the same shard regardless of their record keys.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L87">client.ts:87</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L81">client.ts:81</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="expectedversionid"><code class="tsd-tag">Optional</code><span>expected<wbr/>Version<wbr/>Id</span><a href="#expectedversionid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">expectedVersionId</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -49,7 +49,7 @@ new. If the server's version does not match, the put fails with
 <a href="../classes/UnexpectedVersionIdError.html" class="tsd-kind-class">UnexpectedVersionIdError</a>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L94">client.ts:94</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L88">client.ts:88</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ephemeral"><code class="tsd-tag">Optional</code><span>ephemeral</span><a href="#ephemeral" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ephemeral</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -57,7 +57,7 @@ new. If the server's version does not match, the put fails with
 and is automatically removed when the session closes or expires.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L99">client.ts:99</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L93">client.ts:93</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="secondaryindexes"><code class="tsd-tag">Optional</code><span>secondary<wbr/>Indexes</span><a href="#secondaryindexes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">secondaryIndexes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -67,7 +67,7 @@ record: overwrites replace the old secondary keys, and deletes
 remove them.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L106">client.ts:106</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L100">client.ts:100</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sequencekeysdeltas"><code class="tsd-tag">Optional</code><span>sequence<wbr/>Keys<wbr/>Deltas</span><a href="#sequencekeysdeltas" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">sequenceKeysDeltas</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></div>
@@ -83,7 +83,7 @@ Requires <code>partitionKey</code> and is incompatible with <code>expectedVersio
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/7e367b6b948f2605806a6d2e8928164e155c5330/src/client.ts#L120">client.ts:120</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/oxia-db/oxia-client-node/blob/ceebaf1fbfead377981fcba3213e96374cc4bbab/src/client.ts#L114">client.ts:114</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -102,7 +102,7 @@ Requires <code>partitionKey</code> and is incompatible with <code>expectedVersio
 <div><a href="#partitionkey"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>partition<wbr/>Key</span></a><a href="#expectedversionid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expected<wbr/>Version<wbr/>Id</span></a><a href="#ephemeral"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ephemeral</span></a><a href="#secondaryindexes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>secondary<wbr/>Indexes</span></a><a href="#sequencekeysdeltas"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sequence<wbr/>Keys<wbr/>Deltas</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/oxia-db/oxia-client-node" class="tsd-nav-link">GitHub</a><a href="https://oxia-db.github.io" class="tsd-nav-link">Oxia</a></nav>
-<nav class="tsd-navigation"><a href="../modules.html">@oxia-db/client - v0.1.0</a>
+<nav class="tsd-navigation"><a href="../modules.html">@oxia-db/client - v0.2.0</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
 <li>Loading...</li></ul></nav></div></div></div><footer>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
